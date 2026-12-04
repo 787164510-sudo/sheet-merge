@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+	<title>表格合并 · 本地版</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="topbar">
+		<div>
+			<h1>表格合并</h1>
+			<p class="sub">多个 Excel / CSV 合成一张表，数据不上传</p>
+		</div>
+		<span class="badge">本地运行</span>
+	</header>
+
+	<main>
+		<section id="drop" class="drop" tabindex="0" role="button" aria-label="选择文件">
+			<input id="file" type="file" accept=".xlsx,.xls,.csv" multiple hidden>
+			<div class="drop-icon">＋</div>
+			<strong>拖进来，或点这里选文件</strong>
+			<span>支持 .xlsx / .xls / .csv，可多选</span>
+		</section>
+
+		<section id="files" class="files" hidden>
+			<div class="files-head">
+				<span id="file-count">0 个文件</span>
+				<button id="clear" class="link" type="button">清空</button>
+			</div>
+			<ul id="file-list"></ul>
+		</section>
+
+		<section class="options">
+			<label><input id="opt-header" type="checkbox" checked> 第一行是表头</label>
+			<label><input id="opt-union" type="checkbox" checked> 按表头名对齐列</label>
+			<label><input id="opt-trim" type="checkbox" checked> 去掉单元格首尾空格</label>
+			<label><input id="opt-empty" type="checkbox" checked> 跳过空白行</label>
+			<label><input id="opt-dedupe" type="checkbox"> 整行去重</label>
+			<label><input id="opt-sheets" type="checkbox"> 读取所有工作表</label>
+		</section>
+
+		<section class="result">
+			<div class="result-head">
+				<span id="status">等待文件</span>
+				<span id="rows"></span>
+			</div>
+			<div class="table-wrap">
+				<table id="preview">
+					<thead><tr></tr></thead>
+					<tbody></tbody>
+				</table>
+				<div id="empty" class="empty">合并结果会显示在这里</div>
+			</div>
+		</section>
+
+		<div class="actions">
+			<button id="export-xlsx" class="primary" type="button" disabled>导出 Excel</button>
+			<button id="export-csv" type="button" disabled>导出 CSV</button>
+		</div>
+		<p class="note">表格只在你的浏览器里处理，不会上传到任何服务器。建议单个文件不超过 20 MB。</p>
+	</main>
+
+	<script src="vendor/xlsx.full.min.js"></script>
+	<script src="core.js"></script>
+	<script src="app.js"></script>
+</body>
+</html>
